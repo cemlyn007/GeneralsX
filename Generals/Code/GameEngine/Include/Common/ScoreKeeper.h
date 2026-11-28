@@ -70,6 +70,7 @@ public:
 
 	void reset( Int playerIdx );			///< Zero out the variables
 	Int calculateScore();				///< Performs the equation to calculate the score
+	Int computeScore() const;		///< The score calculateScore gives, without keeping it
 
 	void addMoneySpent( Int money );								///< Adds money to the amount spent
 	void addMoneyEarned( Int money );								///< Adds money to the earned amount
@@ -86,9 +87,11 @@ public:
 	Int getTotalMoneyHarvested() const { return m_totalMoneyHarvested; }
 	Int getTotalMoneySpent() { return m_totalMoneySpent; }
 	Int getTotalUnitsDestroyed();
+	Int getUnitsDestroyedOf( Int playerIdx ) const { return m_totalUnitsDestroyed[playerIdx]; }	///< Units destroyed that belonged to the player at that index
 	Int getTotalUnitsBuilt() { return m_totalUnitsBuilt; }
 	Int getTotalUnitsLost() { return m_totalUnitsLost; }
 	Int getTotalBuildingsDestroyed();
+	Int getBuildingsDestroyedOf( Int playerIdx ) const { return m_totalBuildingsDestroyed[playerIdx]; }	///< Buildings destroyed that belonged to the player at that index
 	Int getTotalBuildingsBuilt() { return m_totalBuildingsBuilt; }
 	Int getTotalBuildingsLost() { return m_totalBuildingsLost; }
 	Int getTotalTechBuildingsCaptured() { return m_totalTechBuildingsCaptured; }
