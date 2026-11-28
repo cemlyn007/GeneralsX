@@ -333,6 +333,12 @@ void ScoreKeeper::addObjectLost( const Object *o )
 
 Int ScoreKeeper::calculateScore()
 {
+	m_currentScore = computeScore();
+	return m_currentScore;
+}
+
+Int ScoreKeeper::computeScore() const
+{
 	Int score = 0;
 	score += m_totalUnitsBuilt * 100;
 	score += m_totalMoneyEarned;
@@ -345,9 +351,7 @@ Int ScoreKeeper::calculateScore()
 		score += m_totalBuildingsDestroyed[i] * 100;
 	}
 
-	m_currentScore = score;
-	return m_currentScore;
-
+	return score;
 }
 
 //-----------------------------------------------------------------------------
